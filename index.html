@@ -39,6 +39,13 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 #title .rules{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;width:860px;padding:14px 24px;font-size:17px;line-height:1.7;color:#ffe9c8}
 #title .corner{position:absolute;right:20px;top:18px;font-size:16px;min-height:44px;padding:4px 14px}
 </style>
+<style>
+#splash{position:absolute;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;padding-bottom:150px;background:rgba(10,4,12,.35);cursor:pointer}
+#splash.on{display:flex}
+#splash div{font-size:34px;padding:12px 34px;color:#ffe2a0;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.45}}
+</style>
+<div id="splash" role="button" tabindex="0" aria-label="點一下開始，播放背景音樂"><div class="glass">點一下螢幕，進入射擊場</div></div>
 <section id="title" class="scr on" aria-label="主選單">
   <button class="corner glass" id="fsBtn">全螢幕</button>
   <button class="corner glass" id="muBtn" style="right:130px"></button>
@@ -580,6 +587,14 @@ function muLabel() { $('muBtn').textContent = cfg.music === 'off' ? '音樂：�
 muLabel();
 $('muBtn').onclick = () => { cfg.music = cfg.music === 'off' ? 'low' : 'off'; store.set('cfg', cfg); muLabel(); musicOn(); };
 const firstGesture = () => { if (!musicStarted) musicOn(); };
+const splash = $('splash');
+function closeSplash() { splash.classList.remove('on'); musicOn(); }
+splash.addEventListener('click', (e) => { e.stopPropagation(); closeSplash(); });
+splash.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeSplash(); } });
+if (cfg.music !== 'off') {
+  const tryPlay = bgm.play();
+  if (tryPlay && tryPlay.then) tryPlay.then(() => { musicStarted = true; }).catch(() => { splash.classList.add('on'); splash.focus(); });
+}
 addEventListener('pointerdown', firstGesture); addEventListener('keydown', firstGesture);
 document.addEventListener('visibilitychange', () => { if (document.hidden) bgm.pause(); else if (musicStarted) musicOn(); });
 function musicTick() {
