@@ -4,7 +4,7 @@
 
 「正負神槍手」是一款給國中七年級的雙人對戰數學遊戲，練習**正負數的乘法與除法**。兩位學生在同一個螢幕上各據一邊，化身西部槍手，看算式、射中寫著正確答案的酒瓶。太陽就是計時器：日落時，決鬥結束。
 
-**線上遊玩：** `https://MocuAcqu.github.io/integer-showdown/`
+**線上遊玩：** https://MocuAcqu.github.io/integer-showdown/
 
 ---
 
